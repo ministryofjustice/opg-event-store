@@ -1,5 +1,5 @@
 ---
-name: client-update
+name: client-updated
 summary: |
   A client's surname has been updated in Sirius
 producers:
