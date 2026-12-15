@@ -5,7 +5,7 @@ summary: |
 owners:
     - use
 repository:
-  language: PHP
+  language: Go
   url: https://github.com/ministryofjustice/opg-data-lpa-codes
 tags: services
 ---

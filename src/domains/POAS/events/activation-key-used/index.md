@@ -3,7 +3,6 @@ name: activation-key-used
 summary: |
   A Use an LPA user has used an activation key
 producers:
-  - opg.poas.use
   - opg.poas.codes
 consumers:
   - opg.poas.sirius-proposed
