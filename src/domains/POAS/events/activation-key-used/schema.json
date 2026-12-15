@@ -1,7 +1,7 @@
 {
-  "$id": "https://opg.service.justice.gov.uk/opg.poas.use/activation-key-used.json",
+  "$id": "https://opg.service.justice.gov.uk/opg.poas.codes/activation-key-used.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "opg.poas.use/activation-key-used",
+  "title": "opg.poas.codes/activation-key-used",
   "type": "object",
   "properties": {
     "uid": {
