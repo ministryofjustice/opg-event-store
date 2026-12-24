@@ -4,7 +4,7 @@ eleventyComputed:
     title: "{{ name }} - Services"
 ---
 
-{% from "../../../node_modules/govuk-frontend//dist/govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+{% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
 {{ govukBreadcrumbs({
   items: [
     {

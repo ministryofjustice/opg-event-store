@@ -4,7 +4,7 @@ eleventyComputed:
     title: "{{ name }}"
 ---
 
-{% from "../../../node_modules/govuk-frontend//dist/govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+{% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
 {{ govukBreadcrumbs({
   items: [
     {
@@ -16,8 +16,7 @@ eleventyComputed:
       href: "/domains/"+domain
     },
     {
-      text: name,
-      href: "/"+domain+'/events/'+name
+      text: name
     }
   ]
 }) | safe }}
@@ -34,14 +33,14 @@ eleventyComputed:
       <h2 class="govuk-heading-l ">Examples </h2>
       {% for filename in exampleFiles %}
         {% highlight "json" %}
-        {%- include page.filePathStem | exampleFile(filename) -%}
+        {{- page.filePathStem | loadExampleFile(filename) | safe -}}
         {% endhighlight %}
       {% endfor %}
     {% endif %}
 
      <h2 class="govuk-heading-l ">Schema </h2>
      {% highlight "json" %}
-    {% include page.filePathStem | schemaFile  ignore missing %}
+    {{- page.filePathStem | loadSchemaFile | safe -}}
     {% endhighlight %}
 
 <h2 class="govuk-heading-l ">Event Flow</h2>

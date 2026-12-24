@@ -9,6 +9,7 @@
 .next
 out
 _site
+src/_includes/css
 
 # Misc
 .DS_Store

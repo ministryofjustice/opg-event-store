@@ -23,11 +23,11 @@
     <title>{{ title }} - {{site.name}}</title>
   </head>
   <body class="govuk-template__body">
-    {%- from "../../../node_modules/@ministryofjustice/frontend/moj/components/header/macro.njk" import mojHeader %}
-    {%- from "../../../node_modules/govuk-frontend/dist/govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+    {%- from "moj/components/header/macro.njk" import mojHeader %}
+    {%- from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
-    {%- from "../../../node_modules/govuk-frontend/dist/govuk/components/skip-link/macro.njk" import govukSkipLink %}
-    {%- from "../../../node_modules/govuk-frontend/dist/govuk/components/back-link/macro.njk" import govukBackLink %}
+    {%- from "govuk/components/skip-link/macro.njk" import govukSkipLink %}
+    {%- from "govuk/components/back-link/macro.njk" import govukBackLink %}
     {{ govukSkipLink({
       text: "Skip to main content",
       href: "#content"

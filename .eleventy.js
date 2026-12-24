@@ -1,7 +1,9 @@
 import fs from "fs";
-import markdownit from "./src/_includes/util/markdown-it.js";
+import { resolve, join, normalize } from "path";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import nunjucks from "nunjucks";
+import markdownit from "./src/_includes/util/markdown-it.js";
 
 export default async function (eleventyConfig) {
   // Configure Eleventy
@@ -42,17 +44,29 @@ export default async function (eleventyConfig) {
     return fs.readdirSync(fullPath).filter((x) => x.endsWith(".json"));
   });
 
+  const loadFile = (filePath) => {
+    const normalised = normalize(filePath);
+    if (normalised.startsWith("..") || normalised.startsWith("/")) {
+      throw new Error("Invalid file path");
+    }
+
+    const fullPath = join("src", normalised);
+    return fs.readFileSync(fullPath, "utf-8");
+  };
+
   eleventyConfig.addFilter(
-    "exampleFile",
+    "loadExampleFile",
     function (value, filename = "example.json") {
       let slash = value.lastIndexOf("/");
-      return "../../" + value.substring(0, slash) + "/examples/" + filename;
+      const filePath = join(value.substring(1, slash), "examples", filename);
+      return loadFile(filePath);
     },
   );
 
-  eleventyConfig.addFilter("schemaFile", function (value) {
+  eleventyConfig.addFilter("loadSchemaFile", function (value) {
     let slash = value.lastIndexOf("/");
-    return "../../" + value.substring(0, slash) + "/schema.json";
+    const filePath = join(value.substring(1, slash), "schema.json");
+    return loadFile(filePath);
   });
 
   eleventyConfig.addFilter("owners", function (arr = [], match = "") {
@@ -86,6 +100,16 @@ export default async function (eleventyConfig) {
         return aVal.localeCompare(bVal);
       }, 0);
     });
+  });
+
+  eleventyConfig.amendLibrary("njk", (env) => {
+    const tempEnv = nunjucks.configure([
+      "src/_includes",
+      "node_modules/govuk-frontend/dist",
+      "node_modules/@ministryofjustice/frontend",
+    ]);
+    env.loaders = tempEnv.loaders;
+    return env;
   });
 
   return {
