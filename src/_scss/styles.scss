@@ -1,6 +1,6 @@
 $govuk-font-family: Helvetica, Arial, sans-serif;
-@import "node_modules/govuk-frontend/dist/govuk";
-@import "node_modules/@ministryofjustice/frontend/moj/all.scss";
+@forward "pkg:govuk-frontend/dist/govuk";
+@forward "pkg:@ministryofjustice/frontend/moj/all";
 
 .govuk-tag--nowrap {
     max-width: none;
